@@ -1,13 +1,15 @@
 ///|
+#derive(Eq, ToJson, FromJson)
 pub struct User {
   login : String
   id : Int32
   node_id : String?
   avatar_url : String?
   html_url : String?
-} derive(Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Eq, ToJson)
 pub struct Repository {
   id : Int32
   name : String
@@ -21,17 +23,19 @@ pub struct Repository {
   watchers_count : Int32?
   language : String?
   default_branch : String?
-} derive(Eq, ToJson)
+}
 
 ///|
+#derive(Eq, ToJson, FromJson)
 pub struct PullRequestLinks {
   url : String?
   html_url : String?
   diff_url : String?
   patch_url : String?
-} derive(Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Eq, ToJson, FromJson)
 pub struct Issue {
   id : Int32
   number : Int32
@@ -42,9 +46,10 @@ pub struct Issue {
   comments : Int32?
   html_url : String?
   pull_request : PullRequestLinks?
-} derive(Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Eq, ToJson, FromJson)
 pub struct Organization {
   login : String
   id : Int32
@@ -52,9 +57,10 @@ pub struct Organization {
   description : String?
   html_url : String?
   repos_url : String?
-} derive(Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Eq, ToJson, FromJson)
 pub struct PullRequest {
   id : Int32
   number : Int32
@@ -66,9 +72,10 @@ pub struct PullRequest {
   diff_url : String?
   patch_url : String?
   merged_at : String?
-} derive(Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Eq, ToJson, FromJson)
 pub struct PullRequestFile {
   sha : String
   filename : String
@@ -77,7 +84,7 @@ pub struct PullRequestFile {
   deletions : Int32?
   changes : Int32?
   patch : String?
-} derive(Eq, ToJson, FromJson)
+}
 
 ///|
 fn[T : @json.FromJson] decode_required(

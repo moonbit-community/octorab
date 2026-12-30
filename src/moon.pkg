@@ -1,11 +1,10 @@
 import {
-  "moonbitlang/async/http",
-  "moonbitlang/async/io",
+  "moonbitlang/core/async/http",
   "moonbitlang/core/encoding/utf8",
   "moonbitlang/core/json",
   "tonyfettes/url",
 }
 
 import {
-  "moonbitlang/async",
+  "moonbitlang/core/async",
 } for "test"

@@ -1,9 +1,8 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "myfreess/octorab"
 
 import {
-  "moonbitlang/async/http",
-  "moonbitlang/async/io",
+  "moonbitlang/core/async/http",
   "moonbitlang/core/json",
 }
 
@@ -14,15 +13,16 @@ pub fn instance() -> Octorab
 
 pub fn is_success_status(Int32) -> Bool
 
-pub fn parse_github_error(Int32, &@io.Data) -> GitHubError
+pub fn parse_github_error(Int32, BytesView) -> GitHubError
 
 // Errors
+#derive(@json.ToJson)
 pub suberror OctorabError {
   InvalidUrl(String)
   HttpError(GitHubError)
-} derive(ToJson)
+}
 pub fn OctorabError::output(Self, &Logger) -> Unit
-pub fn OctorabError::to_json(Self) -> Json
+pub fn OctorabError::to_json(Self) -> @json.Json
 pub fn OctorabError::to_string(Self) -> String
 pub impl Show for OctorabError
 
@@ -33,39 +33,40 @@ pub struct ActionsHandler {
   repo : String
 }
 pub async fn ActionsHandler::cancel_run(Self, Int32) -> Unit
-pub async fn ActionsHandler::create_jit_runner_config(Self, String, Int32, Array[String], work_folder? : String) -> Json
+pub async fn ActionsHandler::create_jit_runner_config(Self, String, Int32, Array[String], work_folder? : String) -> @json.Json
 pub async fn ActionsHandler::delete_artifact(Self, Int32) -> Unit
-pub async fn ActionsHandler::dispatch_workflow(Self, String, String, inputs? : Json) -> Unit
-pub async fn ActionsHandler::download_artifact(Self, Int32, archive_format? : String) -> &@io.Data
-pub async fn ActionsHandler::get_artifact(Self, Int32) -> Json
-pub async fn ActionsHandler::get_workflow(Self, Int32) -> Json
-pub async fn ActionsHandler::list_jobs(Self, Int32, per_page? : Int32, page? : Int32) -> Json
-pub async fn ActionsHandler::list_run_artifacts(Self, Int32, per_page? : Int32, page? : Int32) -> Page[Json]
-pub async fn ActionsHandler::list_runs(Self, actor? : String, branch? : String, event? : String, status? : String, per_page? : Int32, page? : Int32) -> Json
-pub async fn ActionsHandler::list_self_hosted_runners(Self, name? : String, per_page? : Int32, page? : Int32) -> Json
-pub async fn ActionsHandler::list_workflow_runs(Self, Int32, actor? : String, branch? : String, event? : String, status? : String, per_page? : Int32, page? : Int32) -> Json
-pub async fn ActionsHandler::list_workflows(Self, per_page? : Int32, page? : Int32) -> Json
+pub async fn ActionsHandler::dispatch_workflow(Self, String, String, inputs? : @json.Json) -> Unit
+pub async fn ActionsHandler::download_artifact(Self, Int32, archive_format? : String) -> Bytes
+pub async fn ActionsHandler::get_artifact(Self, Int32) -> @json.Json
+pub async fn ActionsHandler::get_workflow(Self, Int32) -> @json.Json
+pub async fn ActionsHandler::list_jobs(Self, Int32, per_page? : Int32, page? : Int32) -> @json.Json
+pub async fn ActionsHandler::list_run_artifacts(Self, Int32, per_page? : Int32, page? : Int32) -> Page[@json.Json]
+pub async fn ActionsHandler::list_runs(Self, actor? : String, branch? : String, event? : String, status? : String, per_page? : Int32, page? : Int32) -> @json.Json
+pub async fn ActionsHandler::list_self_hosted_runners(Self, name? : String, per_page? : Int32, page? : Int32) -> @json.Json
+pub async fn ActionsHandler::list_workflow_runs(Self, Int32, actor? : String, branch? : String, event? : String, status? : String, per_page? : Int32, page? : Int32) -> @json.Json
+pub async fn ActionsHandler::list_workflows(Self, per_page? : Int32, page? : Int32) -> @json.Json
 pub async fn ActionsHandler::rerun(Self, Int32) -> Unit
 pub async fn ActionsHandler::rerun_failed_jobs(Self, Int32) -> Unit
 
 pub struct AppsHandler {
   crab : Octorab
 }
-pub async fn AppsHandler::get_org_installation(Self, String) -> Json
-pub async fn AppsHandler::get_repository_installation(Self, String, String) -> Json
-pub async fn AppsHandler::installation(Self, Int32) -> Json
-pub async fn AppsHandler::list_installations(Self, since? : String, per_page? : Int32, page? : Int32) -> Page[Json]
+pub async fn AppsHandler::get_org_installation(Self, String) -> @json.Json
+pub async fn AppsHandler::get_repository_installation(Self, String, String) -> @json.Json
+pub async fn AppsHandler::installation(Self, Int32) -> @json.Json
+pub async fn AppsHandler::list_installations(Self, since? : String, per_page? : Int32, page? : Int32) -> Page[@json.Json]
 
+#derive(Eq, @json.ToJson)
 pub enum Auth {
   Token(String)
   Bearer(String)
-} derive(Eq, ToJson)
+}
 pub fn Auth::bearer(String) -> Self
 pub fn Auth::equal(Self, Self) -> Bool
 pub fn Auth::header(Self) -> (String, String)
 pub fn Auth::not_equal(Self, Self) -> Bool
 pub fn Auth::output(Self, &Logger) -> Unit
-pub fn Auth::to_json(Self) -> Json
+pub fn Auth::to_json(Self) -> @json.Json
 pub fn Auth::to_string(Self) -> String
 pub fn Auth::token(String) -> Self
 pub impl Show for Auth
@@ -75,67 +76,68 @@ pub struct ChecksHandler {
   owner : String
   repo : String
 }
-pub async fn ChecksHandler::get(Self, Int32) -> Json
-pub async fn ChecksHandler::list_for_ref(Self, String, check_name? : String, status? : String, filter? : String, per_page? : Int32, page? : Int32) -> Json
+pub async fn ChecksHandler::get(Self, Int32) -> @json.Json
+pub async fn ChecksHandler::list_for_ref(Self, String, check_name? : String, status? : String, filter? : String, per_page? : Int32, page? : Int32) -> @json.Json
 
 pub struct CodeScanningsHandler {
   crab : Octorab
   owner : String
   repo : String
 }
-pub async fn CodeScanningsHandler::get(Self, Int32) -> Json
-pub async fn CodeScanningsHandler::list(Self, state? : String, severity? : String, tool_name? : String, tool_guid? : String, reference? : String, sort? : String, direction? : String, per_page? : Int32, page? : Int32) -> Page[Json]
-pub async fn CodeScanningsHandler::update(Self, Int32, state? : String, dismissed_reason? : String, dismissed_comment? : String) -> Json
+pub async fn CodeScanningsHandler::get(Self, Int32) -> @json.Json
+pub async fn CodeScanningsHandler::list(Self, state? : String, severity? : String, tool_name? : String, tool_guid? : String, reference? : String, sort? : String, direction? : String, per_page? : Int32, page? : Int32) -> Page[@json.Json]
+pub async fn CodeScanningsHandler::update(Self, Int32, state? : String, dismissed_reason? : String, dismissed_comment? : String) -> @json.Json
 
 pub struct CommitsHandler {
   crab : Octorab
   owner : String
   repo : String
 }
-pub async fn CommitsHandler::get(Self, String) -> Json
-pub async fn CommitsHandler::list(Self, sha? : String, path? : String, author? : String, since? : String, until? : String, per_page? : Int32, page? : Int32) -> Page[Json]
+pub async fn CommitsHandler::get(Self, String) -> @json.Json
+pub async fn CommitsHandler::list(Self, sha? : String, path? : String, author? : String, since? : String, until? : String, per_page? : Int32, page? : Int32) -> Page[@json.Json]
 
 pub struct CurrentHandler {
   crab : Octorab
 }
-pub async fn CurrentHandler::app(Self) -> Json
-pub async fn CurrentHandler::list_app_installations(Self, per_page? : Int32, page? : Int32) -> Json
-pub async fn CurrentHandler::list_gists(Self, since? : String, per_page? : Int32, page? : Int32) -> Page[Json]
-pub async fn CurrentHandler::list_org_memberships(Self, per_page? : Int32, page? : Int32) -> Page[Json]
+pub async fn CurrentHandler::app(Self) -> @json.Json
+pub async fn CurrentHandler::list_app_installations(Self, per_page? : Int32, page? : Int32) -> @json.Json
+pub async fn CurrentHandler::list_gists(Self, since? : String, per_page? : Int32, page? : Int32) -> Page[@json.Json]
+pub async fn CurrentHandler::list_org_memberships(Self, per_page? : Int32, page? : Int32) -> Page[@json.Json]
 pub async fn CurrentHandler::list_repos(Self, visibility? : String, affiliation? : String, type_? : String, sort? : String, direction? : SortDirection, per_page? : Int32, page? : Int32) -> Page[Repository]
 pub async fn CurrentHandler::list_repos_starred(Self, sort? : String, direction? : SortDirection, per_page? : Int32, page? : Int32) -> Page[Repository]
-pub async fn CurrentHandler::list_starred_gists(Self, since? : String, per_page? : Int32, page? : Int32) -> Page[Json]
-pub async fn CurrentHandler::update_user(Self, Json) -> User
+pub async fn CurrentHandler::list_starred_gists(Self, since? : String, per_page? : Int32, page? : Int32) -> Page[@json.Json]
+pub async fn CurrentHandler::update_user(Self, @json.Json) -> User
 pub async fn CurrentHandler::user(Self) -> User
 
 pub struct GistsHandler {
   crab : Octorab
 }
-pub async fn GistsHandler::create(Self, Json) -> Json
+pub async fn GistsHandler::create(Self, @json.Json) -> @json.Json
 pub async fn GistsHandler::delete(Self, String) -> Unit
-pub async fn GistsHandler::get(Self, String) -> Json
-pub async fn GistsHandler::list(Self, per_page? : Int32, page? : Int32) -> Page[Json]
-pub async fn GistsHandler::list_for_user(Self, String, per_page? : Int32, page? : Int32) -> Page[Json]
-pub async fn GistsHandler::list_public(Self, per_page? : Int32, page? : Int32) -> Page[Json]
-pub async fn GistsHandler::list_starred(Self, per_page? : Int32, page? : Int32) -> Page[Json]
+pub async fn GistsHandler::get(Self, String) -> @json.Json
+pub async fn GistsHandler::list(Self, per_page? : Int32, page? : Int32) -> Page[@json.Json]
+pub async fn GistsHandler::list_for_user(Self, String, per_page? : Int32, page? : Int32) -> Page[@json.Json]
+pub async fn GistsHandler::list_public(Self, per_page? : Int32, page? : Int32) -> Page[@json.Json]
+pub async fn GistsHandler::list_starred(Self, per_page? : Int32, page? : Int32) -> Page[@json.Json]
 
+#derive(Eq, @json.ToJson)
 pub struct GitHubError {
   status : Int32
   message : String
   documentation_url : String?
-  errors : Array[Json]?
-} derive(Eq, ToJson)
+  errors : Array[@json.Json]?
+}
 pub fn GitHubError::equal(Self, Self) -> Bool
 pub fn GitHubError::not_equal(Self, Self) -> Bool
 pub fn GitHubError::output(Self, &Logger) -> Unit
-pub fn GitHubError::to_json(Self) -> Json
+pub fn GitHubError::to_json(Self) -> @json.Json
 pub fn GitHubError::to_string(Self) -> String
 pub impl Show for GitHubError
 
 pub struct GitignoreHandler {
   crab : Octorab
 }
-pub async fn GitignoreHandler::get_template(Self, String) -> Json
+pub async fn GitignoreHandler::get_template(Self, String) -> @json.Json
 pub async fn GitignoreHandler::list_templates(Self) -> Array[String]
 
 pub struct HooksHandler {
@@ -143,10 +145,11 @@ pub struct HooksHandler {
   owner : String
   repo : String?
 }
-pub async fn HooksHandler::list_deliveries(Self, Int32, per_page? : Int32, page? : Int32) -> Page[Json]
+pub async fn HooksHandler::list_deliveries(Self, Int32, per_page? : Int32, page? : Int32) -> Page[@json.Json]
 pub fn HooksHandler::repo(Self, String) -> Self
 pub async fn HooksHandler::retry_delivery(Self, Int32, Int32) -> Unit
 
+#derive(Eq, @json.FromJson, @json.ToJson)
 pub struct Issue {
   id : Int32
   number : Int32
@@ -157,25 +160,26 @@ pub struct Issue {
   comments : Int32?
   html_url : String?
   pull_request : PullRequestLinks?
-} derive(Eq, ToJson, @json.FromJson)
+}
 pub fn Issue::equal(Self, Self) -> Bool
-pub fn Issue::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Issue::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Issue::not_equal(Self, Self) -> Bool
 pub fn Issue::output(Self, &Logger) -> Unit
-pub fn Issue::to_json(Self) -> Json
+pub fn Issue::to_json(Self) -> @json.Json
 pub fn Issue::to_string(Self) -> String
 pub impl Show for Issue
 
+#derive(Eq, @json.ToJson)
 pub(all) enum IssueState {
   Open
   Closed
   All
-} derive(Eq, ToJson)
+}
 pub fn IssueState::as_query(Self) -> String
 pub fn IssueState::equal(Self, Self) -> Bool
 pub fn IssueState::not_equal(Self, Self) -> Bool
 pub fn IssueState::output(Self, &Logger) -> Unit
-pub fn IssueState::to_json(Self) -> Json
+pub fn IssueState::to_json(Self) -> @json.Json
 pub fn IssueState::to_string(Self) -> String
 pub impl Show for IssueState
 
@@ -191,8 +195,8 @@ pub async fn IssuesHandler::list(Self, state? : IssueState, labels? : Array[Stri
 pub struct LicensesHandler {
   crab : Octorab
 }
-pub async fn LicensesHandler::get(Self, String) -> Json
-pub async fn LicensesHandler::list(Self) -> Array[Json]
+pub async fn LicensesHandler::get(Self, String) -> @json.Json
+pub async fn LicensesHandler::list(Self) -> Array[@json.Json]
 
 pub struct Octorab {
   base_uri : String
@@ -213,53 +217,53 @@ pub async fn Octorab::current_user(Self) -> User
 pub async fn Octorab::current_user_orgs(Self, per_page? : Int32, page? : Int32) -> Page[Organization]
 pub fn Octorab::default() -> Self
 pub async fn Octorab::delete(Self, String, query? : Map[String, String], headers? : Map[String, String]) -> Unit
-pub async fn Octorab::events(Self, per_page? : Int32, page? : Int32) -> Page[Json]
+pub async fn Octorab::events(Self, per_page? : Int32, page? : Int32) -> Page[@json.Json]
 pub async fn[T : @json.FromJson] Octorab::get(Self, String, query? : Map[String, String], headers? : Map[String, String]) -> T
 pub async fn[T : @json.FromJson] Octorab::get_page(Self, String, query? : Map[String, String], headers? : Map[String, String]) -> Page[T]
 pub async fn[T : @json.FromJson] Octorab::get_page_opt(Self, String?) -> Page[T]?
-pub async fn Octorab::get_project(Self, Int32) -> Json
-pub async fn Octorab::get_raw(Self, String, query? : Map[String, String], headers? : Map[String, String]) -> (@http.Response, &@io.Data)
+pub async fn Octorab::get_project(Self, Int32) -> @json.Json
+pub async fn Octorab::get_raw(Self, String, query? : Map[String, String], headers? : Map[String, String]) -> (@http.ResponseHeader, Bytes)
 pub fn Octorab::gists(Self) -> GistsHandler
 pub fn Octorab::gitignore(Self) -> GitignoreHandler
-pub async fn Octorab::graphql(Self, String, variables? : Json, operation_name? : String) -> Json
+pub async fn Octorab::graphql(Self, String, variables? : @json.Json, operation_name? : String) -> @json.Json
 pub fn Octorab::hooks(Self, String) -> HooksHandler
 pub fn Octorab::issues(Self, String, String) -> IssuesHandler
 pub fn Octorab::licenses(Self) -> LicensesHandler
-pub async fn Octorab::list_org_projects(Self, String, state? : String, per_page? : Int32, page? : Int32) -> Page[Json]
+pub async fn Octorab::list_org_projects(Self, String, state? : String, per_page? : Int32, page? : Int32) -> Page[@json.Json]
 pub async fn Octorab::list_org_repos(Self, String, per_page? : Int32, page? : Int32, sort? : String, direction? : SortDirection) -> Page[Repository]
-pub async fn Octorab::list_project_cards(Self, Int32, per_page? : Int32, page? : Int32) -> Page[Json]
-pub async fn Octorab::list_project_columns(Self, Int32, per_page? : Int32, page? : Int32) -> Page[Json]
-pub async fn Octorab::list_repo_projects(Self, String, String, state? : String, per_page? : Int32, page? : Int32) -> Page[Json]
+pub async fn Octorab::list_project_cards(Self, Int32, per_page? : Int32, page? : Int32) -> Page[@json.Json]
+pub async fn Octorab::list_project_columns(Self, Int32, per_page? : Int32, page? : Int32) -> Page[@json.Json]
+pub async fn Octorab::list_repo_projects(Self, String, String, state? : String, per_page? : Int32, page? : Int32) -> Page[@json.Json]
 pub async fn Octorab::list_user_followers(Self, String, per_page? : Int32, page? : Int32) -> Page[User]
 pub async fn Octorab::list_user_following(Self, String, per_page? : Int32, page? : Int32) -> Page[User]
 pub async fn Octorab::list_user_orgs(Self, String, per_page? : Int32, page? : Int32) -> Page[Organization]
 pub async fn Octorab::list_user_repos(Self, String, per_page? : Int32, page? : Int32, sort? : String, direction? : SortDirection) -> Page[Repository]
 pub fn Octorab::new(base_url? : String, user_agent? : String, api_version? : String, auth? : Auth) -> Self raise OctorabError
-pub async fn Octorab::notifications(Self, all? : Bool, participating? : Bool, since? : String, before? : String, per_page? : Int32, page? : Int32) -> Page[Json]
-pub async fn Octorab::org_events(Self, String, per_page? : Int32, page? : Int32) -> Page[Json]
+pub async fn Octorab::notifications(Self, all? : Bool, participating? : Bool, since? : String, before? : String, per_page? : Int32, page? : Int32) -> Page[@json.Json]
+pub async fn Octorab::org_events(Self, String, per_page? : Int32, page? : Int32) -> Page[@json.Json]
 pub fn Octorab::orgs(Self, String) -> OrgsHandler
-pub async fn[T : @json.FromJson] Octorab::patch(Self, String, Json, query? : Map[String, String], headers? : Map[String, String]) -> T
-pub async fn[T : @json.FromJson] Octorab::post(Self, String, Json, query? : Map[String, String], headers? : Map[String, String]) -> T
-pub async fn Octorab::post_raw(Self, String, &@io.Data, query? : Map[String, String], headers? : Map[String, String]) -> (@http.Response, &@io.Data)
+pub async fn[T : @json.FromJson] Octorab::patch(Self, String, @json.Json, query? : Map[String, String], headers? : Map[String, String]) -> T
+pub async fn[T : @json.FromJson] Octorab::post(Self, String, @json.Json, query? : Map[String, String], headers? : Map[String, String]) -> T
+pub async fn Octorab::post_raw(Self, String, BytesView, query? : Map[String, String], headers? : Map[String, String]) -> (@http.ResponseHeader, Bytes)
 pub fn Octorab::pulls(Self, String, String) -> PullsHandler
-pub async fn[T : @json.FromJson] Octorab::put(Self, String, Json, query? : Map[String, String], headers? : Map[String, String]) -> T
-pub async fn Octorab::rate_limit(Self) -> Json
+pub async fn[T : @json.FromJson] Octorab::put(Self, String, @json.Json, query? : Map[String, String], headers? : Map[String, String]) -> T
+pub async fn Octorab::rate_limit(Self) -> @json.Json
 pub async fn Octorab::render_markdown(Self, String, mode? : String, context? : String) -> String
 pub async fn Octorab::render_markdown_raw(Self, String) -> String
-pub async fn Octorab::repo_events(Self, String, String, per_page? : Int32, page? : Int32) -> Page[Json]
-pub async fn Octorab::repo_notifications(Self, String, String, all? : Bool, participating? : Bool, since? : String, before? : String, per_page? : Int32, page? : Int32) -> Page[Json]
+pub async fn Octorab::repo_events(Self, String, String, per_page? : Int32, page? : Int32) -> Page[@json.Json]
+pub async fn Octorab::repo_notifications(Self, String, String, all? : Bool, participating? : Bool, since? : String, before? : String, per_page? : Int32, page? : Int32) -> Page[@json.Json]
 pub fn Octorab::repos(Self, String, String) -> ReposHandler
-pub async fn Octorab::request(Self, @http.RequestMethod, String, query? : Map[String, String], body? : &@io.Data, headers? : Map[String, String]) -> (@http.Response, &@io.Data)
-pub async fn[T : @json.FromJson] Octorab::request_json(Self, @http.RequestMethod, String, query? : Map[String, String], body? : Json, headers? : Map[String, String]) -> T
-pub async fn Octorab::request_raw(Self, @http.RequestMethod, String, query? : Map[String, String], body? : &@io.Data, headers? : Map[String, String]) -> (@http.Response, &@io.Data)
-pub async fn Octorab::search_code(Self, String, sort? : String, order? : SortDirection, per_page? : Int32, page? : Int32) -> Page[Json]
-pub async fn Octorab::search_issues(Self, String, sort? : PullSort, order? : SortDirection, per_page? : Int32, page? : Int32) -> Page[Json]
+pub async fn Octorab::request(Self, @http.RequestMethod, String, query? : Map[String, String], body? : BytesView, headers? : Map[String, String]) -> (@http.ResponseHeader, Bytes)
+pub async fn[T : @json.FromJson] Octorab::request_json(Self, @http.RequestMethod, String, query? : Map[String, String], body? : @json.Json, headers? : Map[String, String]) -> T
+pub async fn Octorab::request_raw(Self, @http.RequestMethod, String, query? : Map[String, String], body? : BytesView, headers? : Map[String, String]) -> (@http.ResponseHeader, Bytes)
+pub async fn Octorab::search_code(Self, String, sort? : String, order? : SortDirection, per_page? : Int32, page? : Int32) -> Page[@json.Json]
+pub async fn Octorab::search_issues(Self, String, sort? : PullSort, order? : SortDirection, per_page? : Int32, page? : Int32) -> Page[@json.Json]
 pub async fn Octorab::search_repositories(Self, String, sort? : RepoSort, order? : SortDirection, per_page? : Int32, page? : Int32) -> Page[Repository]
 pub async fn Octorab::search_users(Self, String, sort? : String, order? : SortDirection, per_page? : Int32, page? : Int32) -> Page[User]
 pub fn Octorab::teams(Self, String) -> TeamsHandler
 pub async fn Octorab::user(Self, String) -> User
-pub async fn Octorab::user_events(Self, String, per_page? : Int32, page? : Int32) -> Page[Json]
-pub async fn Octorab::user_received_events(Self, String, per_page? : Int32, page? : Int32) -> Page[Json]
+pub async fn Octorab::user_events(Self, String, per_page? : Int32, page? : Int32) -> Page[@json.Json]
+pub async fn Octorab::user_received_events(Self, String, per_page? : Int32, page? : Int32) -> Page[@json.Json]
 pub fn Octorab::with_api_version(Self, String) -> Self
 pub fn Octorab::with_auth(Self, Auth) -> Self
 pub fn Octorab::with_base_url(Self, String) -> Self raise OctorabError
@@ -269,45 +273,49 @@ pub fn Octorab::with_token(Self, String) -> Self
 pub fn Octorab::with_user_agent(Self, String) -> Self
 pub fn Octorab::workflows(Self, String, String) -> WorkflowsHandler
 
+#derive(Eq, @json.ToJson)
 pub(all) enum OrgMemberFilter {
   All
   TwoFactorDisabled
-} derive(Eq, ToJson)
+}
 pub fn OrgMemberFilter::as_query(Self) -> String
 pub fn OrgMemberFilter::equal(Self, Self) -> Bool
 pub fn OrgMemberFilter::not_equal(Self, Self) -> Bool
 pub fn OrgMemberFilter::output(Self, &Logger) -> Unit
-pub fn OrgMemberFilter::to_json(Self) -> Json
+pub fn OrgMemberFilter::to_json(Self) -> @json.Json
 pub fn OrgMemberFilter::to_string(Self) -> String
 pub impl Show for OrgMemberFilter
 
+#derive(Eq, @json.ToJson)
 pub(all) enum OrgMemberRole {
   All
   Admin
   Member
-} derive(Eq, ToJson)
+}
 pub fn OrgMemberRole::as_query(Self) -> String
 pub fn OrgMemberRole::equal(Self, Self) -> Bool
 pub fn OrgMemberRole::not_equal(Self, Self) -> Bool
 pub fn OrgMemberRole::output(Self, &Logger) -> Unit
-pub fn OrgMemberRole::to_json(Self) -> Json
+pub fn OrgMemberRole::to_json(Self) -> @json.Json
 pub fn OrgMemberRole::to_string(Self) -> String
 pub impl Show for OrgMemberRole
 
+#derive(Eq, @json.ToJson)
 pub(all) enum OrgRepoSort {
   Created
   Updated
   Pushed
   FullName
-} derive(Eq, ToJson)
+}
 pub fn OrgRepoSort::as_query(Self) -> String
 pub fn OrgRepoSort::equal(Self, Self) -> Bool
 pub fn OrgRepoSort::not_equal(Self, Self) -> Bool
 pub fn OrgRepoSort::output(Self, &Logger) -> Unit
-pub fn OrgRepoSort::to_json(Self) -> Json
+pub fn OrgRepoSort::to_json(Self) -> @json.Json
 pub fn OrgRepoSort::to_string(Self) -> String
 pub impl Show for OrgRepoSort
 
+#derive(Eq, @json.ToJson)
 pub(all) enum OrgRepoType {
   All
   Public
@@ -316,15 +324,16 @@ pub(all) enum OrgRepoType {
   Sources
   Member
   Internal
-} derive(Eq, ToJson)
+}
 pub fn OrgRepoType::as_query(Self) -> String
 pub fn OrgRepoType::equal(Self, Self) -> Bool
 pub fn OrgRepoType::not_equal(Self, Self) -> Bool
 pub fn OrgRepoType::output(Self, &Logger) -> Unit
-pub fn OrgRepoType::to_json(Self) -> Json
+pub fn OrgRepoType::to_json(Self) -> @json.Json
 pub fn OrgRepoType::to_string(Self) -> String
 pub impl Show for OrgRepoType
 
+#derive(Eq, @json.FromJson, @json.ToJson)
 pub struct Organization {
   login : String
   id : Int32
@@ -332,12 +341,12 @@ pub struct Organization {
   description : String?
   html_url : String?
   repos_url : String?
-} derive(Eq, ToJson, @json.FromJson)
+}
 pub fn Organization::equal(Self, Self) -> Bool
-pub fn Organization::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Organization::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Organization::not_equal(Self, Self) -> Bool
 pub fn Organization::output(Self, &Logger) -> Unit
-pub fn Organization::to_json(Self) -> Json
+pub fn Organization::to_json(Self) -> @json.Json
 pub fn Organization::to_string(Self) -> String
 pub impl Show for Organization
 
@@ -361,20 +370,22 @@ pub struct Page[T] {
 pub fn[T] Page::empty() -> Self[T]
 pub fn[T] Page::take_items(Self[T]) -> Array[T]
 
+#derive(Eq, @json.ToJson)
 pub struct PageLinks {
   mut next : String?
   mut prev : String?
   mut first : String?
   mut last : String?
-} derive(Eq, ToJson)
+}
 pub fn PageLinks::empty() -> Self
 pub fn PageLinks::equal(Self, Self) -> Bool
 pub fn PageLinks::not_equal(Self, Self) -> Bool
 pub fn PageLinks::output(Self, &Logger) -> Unit
-pub fn PageLinks::to_json(Self) -> Json
+pub fn PageLinks::to_json(Self) -> @json.Json
 pub fn PageLinks::to_string(Self) -> String
 pub impl Show for PageLinks
 
+#derive(Eq, @json.FromJson, @json.ToJson)
 pub struct PullRequest {
   id : Int32
   number : Int32
@@ -386,15 +397,16 @@ pub struct PullRequest {
   diff_url : String?
   patch_url : String?
   merged_at : String?
-} derive(Eq, ToJson, @json.FromJson)
+}
 pub fn PullRequest::equal(Self, Self) -> Bool
-pub fn PullRequest::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn PullRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn PullRequest::not_equal(Self, Self) -> Bool
 pub fn PullRequest::output(Self, &Logger) -> Unit
-pub fn PullRequest::to_json(Self) -> Json
+pub fn PullRequest::to_json(Self) -> @json.Json
 pub fn PullRequest::to_string(Self) -> String
 pub impl Show for PullRequest
 
+#derive(Eq, @json.FromJson, @json.ToJson)
 pub struct PullRequestFile {
   sha : String
   filename : String
@@ -403,40 +415,42 @@ pub struct PullRequestFile {
   deletions : Int32?
   changes : Int32?
   patch : String?
-} derive(Eq, ToJson, @json.FromJson)
+}
 pub fn PullRequestFile::equal(Self, Self) -> Bool
-pub fn PullRequestFile::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn PullRequestFile::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn PullRequestFile::not_equal(Self, Self) -> Bool
 pub fn PullRequestFile::output(Self, &Logger) -> Unit
-pub fn PullRequestFile::to_json(Self) -> Json
+pub fn PullRequestFile::to_json(Self) -> @json.Json
 pub fn PullRequestFile::to_string(Self) -> String
 pub impl Show for PullRequestFile
 
+#derive(Eq, @json.FromJson, @json.ToJson)
 pub struct PullRequestLinks {
   url : String?
   html_url : String?
   diff_url : String?
   patch_url : String?
-} derive(Eq, ToJson, @json.FromJson)
+}
 pub fn PullRequestLinks::equal(Self, Self) -> Bool
-pub fn PullRequestLinks::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn PullRequestLinks::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn PullRequestLinks::not_equal(Self, Self) -> Bool
 pub fn PullRequestLinks::output(Self, &Logger) -> Unit
-pub fn PullRequestLinks::to_json(Self) -> Json
+pub fn PullRequestLinks::to_json(Self) -> @json.Json
 pub fn PullRequestLinks::to_string(Self) -> String
 pub impl Show for PullRequestLinks
 
+#derive(Eq, @json.ToJson)
 pub(all) enum PullSort {
   Created
   Updated
   Popularity
   LongRunning
-} derive(Eq, ToJson)
+}
 pub fn PullSort::as_query(Self) -> String
 pub fn PullSort::equal(Self, Self) -> Bool
 pub fn PullSort::not_equal(Self, Self) -> Bool
 pub fn PullSort::output(Self, &Logger) -> Unit
-pub fn PullSort::to_json(Self) -> Json
+pub fn PullSort::to_json(Self) -> @json.Json
 pub fn PullSort::to_string(Self) -> String
 pub impl Show for PullSort
 
@@ -449,16 +463,17 @@ pub async fn PullsHandler::get(Self, Int32) -> PullRequest
 pub async fn PullsHandler::list(Self, state? : IssueState, head? : String, base? : String, sort? : PullSort, direction? : SortDirection, per_page? : Int32, page? : Int32) -> Page[PullRequest]
 pub async fn PullsHandler::list_files(Self, Int32, per_page? : Int32, page? : Int32) -> Page[PullRequestFile]
 
+#derive(Eq, @json.ToJson)
 pub(all) enum RepoSort {
   Stars
   Forks
   Updated
-} derive(Eq, ToJson)
+}
 pub fn RepoSort::as_query(Self) -> String
 pub fn RepoSort::equal(Self, Self) -> Bool
 pub fn RepoSort::not_equal(Self, Self) -> Bool
 pub fn RepoSort::output(Self, &Logger) -> Unit
-pub fn RepoSort::to_json(Self) -> Json
+pub fn RepoSort::to_json(Self) -> @json.Json
 pub fn RepoSort::to_string(Self) -> String
 pub impl Show for RepoSort
 
@@ -469,21 +484,22 @@ pub struct ReposHandler {
 }
 pub fn ReposHandler::commits(Self) -> CommitsHandler
 pub async fn ReposHandler::get(Self) -> Repository
-pub async fn ReposHandler::get_contents(Self, path? : String, ref_name? : String) -> Json
-pub async fn ReposHandler::get_release(Self, Int32) -> Json
+pub async fn ReposHandler::get_contents(Self, path? : String, ref_name? : String) -> @json.Json
+pub async fn ReposHandler::get_release(Self, Int32) -> @json.Json
 pub fn ReposHandler::issues(Self) -> IssuesHandler
-pub async fn ReposHandler::list_branches(Self, per_page? : Int32, page? : Int32) -> Page[Json]
-pub async fn ReposHandler::list_contributors(Self, anon? : Bool, per_page? : Int32, page? : Int32) -> Page[Json]
-pub async fn ReposHandler::list_events(Self, per_page? : Int32, page? : Int32) -> Page[Json]
+pub async fn ReposHandler::list_branches(Self, per_page? : Int32, page? : Int32) -> Page[@json.Json]
+pub async fn ReposHandler::list_contributors(Self, anon? : Bool, per_page? : Int32, page? : Int32) -> Page[@json.Json]
+pub async fn ReposHandler::list_events(Self, per_page? : Int32, page? : Int32) -> Page[@json.Json]
 pub async fn ReposHandler::list_forks(Self, sort? : String, per_page? : Int32, page? : Int32) -> Page[Repository]
-pub async fn ReposHandler::list_languages(Self) -> Json
-pub async fn ReposHandler::list_releases(Self, per_page? : Int32, page? : Int32) -> Page[Json]
+pub async fn ReposHandler::list_languages(Self) -> @json.Json
+pub async fn ReposHandler::list_releases(Self, per_page? : Int32, page? : Int32) -> Page[@json.Json]
 pub async fn ReposHandler::list_stargazers(Self, per_page? : Int32, page? : Int32) -> Page[User]
-pub async fn ReposHandler::list_tags(Self, per_page? : Int32, page? : Int32) -> Page[Json]
-pub async fn ReposHandler::list_teams(Self, per_page? : Int32, page? : Int32) -> Page[Json]
+pub async fn ReposHandler::list_tags(Self, per_page? : Int32, page? : Int32) -> Page[@json.Json]
+pub async fn ReposHandler::list_teams(Self, per_page? : Int32, page? : Int32) -> Page[@json.Json]
 pub async fn ReposHandler::list_watchers(Self, per_page? : Int32, page? : Int32) -> Page[User]
 pub fn ReposHandler::pulls(Self) -> PullsHandler
 
+#derive(Eq, @json.ToJson)
 pub struct Repository {
   id : Int32
   name : String
@@ -497,28 +513,30 @@ pub struct Repository {
   watchers_count : Int32?
   language : String?
   default_branch : String?
-} derive(Eq, ToJson)
+}
 pub fn Repository::equal(Self, Self) -> Bool
-pub fn Repository::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn Repository::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn Repository::not_equal(Self, Self) -> Bool
 pub fn Repository::output(Self, &Logger) -> Unit
-pub fn Repository::to_json(Self) -> Json
+pub fn Repository::to_json(Self) -> @json.Json
 pub fn Repository::to_string(Self) -> String
 pub impl Show for Repository
 pub impl @json.FromJson for Repository
 
-type SearchPage[T] derive(@json.FromJson)
-pub fn[T : @json.FromJson] SearchPage::from_json(Json, @json.JsonPath) -> Self[T] raise @json.JsonDecodeError
+#derive(@json.FromJson)
+type SearchPage[T]
+pub fn[T : @json.FromJson] SearchPage::from_json(@json.Json, @json.DecodeContext) -> Self[T] raise @json.JsonDecodeError
 
+#derive(Eq, @json.ToJson)
 pub(all) enum SortDirection {
   Asc
   Desc
-} derive(Eq, ToJson)
+}
 pub fn SortDirection::as_query(Self) -> String
 pub fn SortDirection::equal(Self, Self) -> Bool
 pub fn SortDirection::not_equal(Self, Self) -> Bool
 pub fn SortDirection::output(Self, &Logger) -> Unit
-pub fn SortDirection::to_json(Self) -> Json
+pub fn SortDirection::to_json(Self) -> @json.Json
 pub fn SortDirection::to_string(Self) -> String
 pub impl Show for SortDirection
 
@@ -526,23 +544,24 @@ pub struct TeamsHandler {
   crab : Octorab
   org : String
 }
-pub async fn TeamsHandler::get(Self, String) -> Json
-pub async fn TeamsHandler::list(Self, per_page? : Int32, page? : Int32) -> Page[Json]
+pub async fn TeamsHandler::get(Self, String) -> @json.Json
+pub async fn TeamsHandler::list(Self, per_page? : Int32, page? : Int32) -> Page[@json.Json]
 pub async fn TeamsHandler::list_members(Self, String, per_page? : Int32, page? : Int32) -> Page[User]
 pub async fn TeamsHandler::list_repos(Self, String, per_page? : Int32, page? : Int32) -> Page[Repository]
 
+#derive(Eq, @json.FromJson, @json.ToJson)
 pub struct User {
   login : String
   id : Int32
   node_id : String?
   avatar_url : String?
   html_url : String?
-} derive(Eq, ToJson, @json.FromJson)
+}
 pub fn User::equal(Self, Self) -> Bool
-pub fn User::from_json(Json, @json.JsonPath) -> Self raise @json.JsonDecodeError
+pub fn User::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
 pub fn User::not_equal(Self, Self) -> Bool
 pub fn User::output(Self, &Logger) -> Unit
-pub fn User::to_json(Self) -> Json
+pub fn User::to_json(Self) -> @json.Json
 pub fn User::to_string(Self) -> String
 pub impl Show for User
 
@@ -551,12 +570,12 @@ pub struct WorkflowsHandler {
   owner : String
   repo : String
 }
-pub async fn WorkflowsHandler::dispatch(Self, String, String, inputs? : Json) -> Unit
-pub async fn WorkflowsHandler::get_run(Self, Int32) -> Json
-pub async fn WorkflowsHandler::list(Self, per_page? : Int32, page? : Int32) -> Json
-pub async fn WorkflowsHandler::list_jobs(Self, Int32, filter? : String, per_page? : Int32, page? : Int32) -> Json
-pub async fn WorkflowsHandler::list_runs(Self, actor? : String, branch? : String, event? : String, status? : String, per_page? : Int32, page? : Int32, exclude_pull_requests? : Bool) -> Json
-pub async fn WorkflowsHandler::list_runs_for_workflow(Self, String, actor? : String, branch? : String, event? : String, status? : String, per_page? : Int32, page? : Int32, exclude_pull_requests? : Bool) -> Json
+pub async fn WorkflowsHandler::dispatch(Self, String, String, inputs? : @json.Json) -> Unit
+pub async fn WorkflowsHandler::get_run(Self, Int32) -> @json.Json
+pub async fn WorkflowsHandler::list(Self, per_page? : Int32, page? : Int32) -> @json.Json
+pub async fn WorkflowsHandler::list_jobs(Self, Int32, filter? : String, per_page? : Int32, page? : Int32) -> @json.Json
+pub async fn WorkflowsHandler::list_runs(Self, actor? : String, branch? : String, event? : String, status? : String, per_page? : Int32, page? : Int32, exclude_pull_requests? : Bool) -> @json.Json
+pub async fn WorkflowsHandler::list_runs_for_workflow(Self, String, actor? : String, branch? : String, event? : String, status? : String, per_page? : Int32, page? : Int32, exclude_pull_requests? : Bool) -> @json.Json
 
 // Type aliases
 

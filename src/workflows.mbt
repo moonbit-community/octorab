@@ -115,7 +115,7 @@ pub async fn WorkflowsHandler::dispatch(
   if inputs is Some(value) {
     payload["inputs"] = value
   }
-  let body = Json::object(payload)
+  let body = @utf8.encode(Json::object(payload).stringify())
   let headers = with_json_header({})
   let _ = self.crab.request(
     @http.RequestMethod::Post,

@@ -1,16 +1,18 @@
 ///|
+#derive(ToJson, Eq)
 pub struct GitHubError {
   status : Int32
   message : String
   documentation_url : String?
   errors : Array[Json]?
-} derive(ToJson, Eq)
+}
 
 ///|
+#derive(ToJson)
 pub suberror OctorabError {
   InvalidUrl(String)
   HttpError(GitHubError)
-} derive(ToJson)
+}
 
 ///|
 pub fn is_success_status(code : Int32) -> Bool {
@@ -40,31 +42,29 @@ fn parse_error_fields(json : Json) -> (String?, String?, Array[Json]?) {
 }
 
 ///|
-pub fn parse_github_error(status : Int32, body : &@io.Data) -> GitHubError {
+pub fn parse_github_error(status : Int32, body : BytesView) -> GitHubError {
   let mut message : String = "HTTP \{status}"
   let mut documentation_url : String? = None
   let mut errors : Array[Json]? = None
-  try body.json() catch {
-    _ => ()
-  } noraise {
-    json => {
-      let (msg, doc_url, err_list) = parse_error_fields(json)
-      if msg is Some(msg) {
-        message = msg
-      }
-      if doc_url is Some(url) {
-        documentation_url = Some(url)
-      }
-      if err_list is Some(errs) {
-        errors = Some(errs)
-      }
-    }
-  }
-  if message == "HTTP \{status}" {
-    try body.text() catch {
+  if (Some(@utf8.decode(body)) catch { _ => None }) is Some(text) {
+    try @json.parse(text) catch {
       _ => ()
     } noraise {
-      text => if text != "" { message = text }
+      json => {
+        let (msg, doc_url, err_list) = parse_error_fields(json)
+        if msg is Some(msg) {
+          message = msg
+        }
+        if doc_url is Some(url) {
+          documentation_url = Some(url)
+        }
+        if err_list is Some(errs) {
+          errors = Some(errs)
+        }
+      }
+    }
+    if message == "HTTP \{status}" && text != "" {
+      message = text
     }
   }
   { status, message, documentation_url, errors, }
