@@ -137,12 +137,12 @@ pub async fn Octorab::request_raw(
   http_method : @http.RequestMethod,
   url_or_path : String,
   query~ : Map[String, String] = Map([]),
-  body? : &@io.Data,
+  body? : BytesView,
   headers~ : Map[String, String] = Map([]),
-) -> (@http.Response, &@io.Data) {
+) -> (@http.ResponseHeader, Bytes) {
   let (base_uri, path) = self.resolve_target(url_or_path, query)
   let merged_headers = merge_headers(self.base_headers(), headers)
-  let client = @http.Client(base_uri, headers=merged_headers)
+  let client = @http.ClientConnection(base_uri, headers=merged_headers)
   defer client.close()
   client.request(http_method, path)
   if body is Some(data) {
@@ -159,9 +159,9 @@ pub async fn Octorab::request(
   http_method : @http.RequestMethod,
   url_or_path : String,
   query~ : Map[String, String] = Map([]),
-  body? : &@io.Data,
+  body? : BytesView,
   headers~ : Map[String, String] = Map([]),
-) -> (@http.Response, &@io.Data) {
+) -> (@http.ResponseHeader, Bytes) {
   let (response, data) = match body {
     Some(data) =>
       self.request_raw(http_method, url_or_path, query~, body=data, headers~)
@@ -208,12 +208,12 @@ pub async fn[T : FromJson] Octorab::request_json(
         http_method,
         url_or_path,
         query~,
-        body=json,
+        body=@utf8.encode(json.stringify()),
         headers=json_headers,
       )
     None => self.request(http_method, url_or_path, query~, headers=json_headers)
   }
-  let parsed = data.json()
+  let parsed = data |> @utf8.decode |> @json.parse
   @json.from_json(parsed)
 }
 
@@ -223,7 +223,7 @@ pub async fn Octorab::get_raw(
   url_or_path : String,
   query~ : Map[String, String] = Map([]),
   headers~ : Map[String, String] = Map([]),
-) -> (@http.Response, &@io.Data) {
+) -> (@http.ResponseHeader, Bytes) {
   self.request_raw(@http.RequestMethod::Get, url_or_path, query~, headers~)
 }
 
@@ -241,10 +241,10 @@ pub async fn[T : FromJson] Octorab::get(
 pub async fn Octorab::post_raw(
   self : Octorab,
   url_or_path : String,
-  body : &@io.Data,
+  body : BytesView,
   query~ : Map[String, String] = Map([]),
   headers~ : Map[String, String] = Map([]),
-) -> (@http.Response, &@io.Data) {
+) -> (@http.ResponseHeader, Bytes) {
   self.request_raw(
     @http.RequestMethod::Post,
     url_or_path,
@@ -337,11 +337,10 @@ pub async fn[T : FromJson] Octorab::get_page(
   if response.code == 204 {
     return Page::empty()
   }
-  let bytes = data.binary()
-  if bytes.length() == 0 {
+  if data.length() == 0 {
     return Page::empty()
   }
-  let json = bytes |> @utf8.decode |> @json.parse
+  let json = data |> @utf8.decode |> @json.parse
   let headers : Map[String, String] = Map([])
   for key, value in response.headers {
     headers[key.to_string()] = value

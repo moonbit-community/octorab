@@ -1,10 +1,11 @@
 ///|
+#derive(ToJson, Eq)
 pub struct PageLinks {
   mut next : String?
   mut prev : String?
   mut first : String?
   mut last : String?
-} derive(ToJson, Eq)
+}
 
 ///|
 pub fn PageLinks::empty() -> PageLinks {
@@ -41,11 +42,12 @@ pub fn[T] Page::take_items(self : Page[T]) -> Array[T] {
 }
 
 ///|
+#derive(FromJson)
 struct SearchPage[T] {
   total_count : Int32?
   incomplete_results : Bool?
   items : Array[T]
-} derive(FromJson)
+}
 
 ///|
 fn parse_link_header(value : String) -> PageLinks {

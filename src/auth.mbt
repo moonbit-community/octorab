@@ -1,8 +1,9 @@
 ///|
+#derive(Eq, ToJson)
 pub enum Auth {
   Token(String)
   Bearer(String)
-} derive(Eq, ToJson)
+}
 
 ///|
 pub fn Auth::token(token : String) -> Auth {

@@ -17,10 +17,10 @@ pub async fn Octorab::render_markdown(
   let (_response, body) = self.request_raw(
     @http.RequestMethod::Post,
     "/markdown",
-    body=Json::object(payload),
+    body=@utf8.encode(Json::object(payload).stringify()),
     headers~,
   )
-  body.text()
+  @utf8.decode(body)
 }
 
 ///|
@@ -32,8 +32,8 @@ pub async fn Octorab::render_markdown_raw(
   let (_response, body) = self.request_raw(
     @http.RequestMethod::Post,
     "/markdown/raw",
-    body=text,
+    body=@utf8.encode(text),
     headers~,
   )
-  body.text()
+  @utf8.decode(body)
 }

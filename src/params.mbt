@@ -1,9 +1,10 @@
 ///|
+#derive(Eq, ToJson)
 pub(all) enum IssueState {
   Open
   Closed
   All
-} derive(Eq, ToJson)
+}
 
 ///|
 pub fn IssueState::as_query(self : IssueState) -> String {
@@ -15,10 +16,11 @@ pub fn IssueState::as_query(self : IssueState) -> String {
 }
 
 ///|
+#derive(Eq, ToJson)
 pub(all) enum SortDirection {
   Asc
   Desc
-} derive(Eq, ToJson)
+}
 
 ///|
 pub fn SortDirection::as_query(self : SortDirection) -> String {
@@ -29,11 +31,12 @@ pub fn SortDirection::as_query(self : SortDirection) -> String {
 }
 
 ///|
+#derive(Eq, ToJson)
 pub(all) enum RepoSort {
   Stars
   Forks
   Updated
-} derive(Eq, ToJson)
+}
 
 ///|
 pub fn RepoSort::as_query(self : RepoSort) -> String {
@@ -45,12 +48,13 @@ pub fn RepoSort::as_query(self : RepoSort) -> String {
 }
 
 ///|
+#derive(Eq, ToJson)
 pub(all) enum PullSort {
   Created
   Updated
   Popularity
   LongRunning
-} derive(Eq, ToJson)
+}
 
 ///|
 pub fn PullSort::as_query(self : PullSort) -> String {
@@ -63,6 +67,7 @@ pub fn PullSort::as_query(self : PullSort) -> String {
 }
 
 ///|
+#derive(Eq, ToJson)
 pub(all) enum OrgRepoType {
   All
   Public
@@ -71,7 +76,7 @@ pub(all) enum OrgRepoType {
   Sources
   Member
   Internal
-} derive(Eq, ToJson)
+}
 
 ///|
 pub fn OrgRepoType::as_query(self : OrgRepoType) -> String {
@@ -87,12 +92,13 @@ pub fn OrgRepoType::as_query(self : OrgRepoType) -> String {
 }
 
 ///|
+#derive(Eq, ToJson)
 pub(all) enum OrgRepoSort {
   Created
   Updated
   Pushed
   FullName
-} derive(Eq, ToJson)
+}
 
 ///|
 pub fn OrgRepoSort::as_query(self : OrgRepoSort) -> String {
@@ -105,10 +111,11 @@ pub fn OrgRepoSort::as_query(self : OrgRepoSort) -> String {
 }
 
 ///|
+#derive(Eq, ToJson)
 pub(all) enum OrgMemberFilter {
   All
   TwoFactorDisabled
-} derive(Eq, ToJson)
+}
 
 ///|
 pub fn OrgMemberFilter::as_query(self : OrgMemberFilter) -> String {
@@ -119,11 +126,12 @@ pub fn OrgMemberFilter::as_query(self : OrgMemberFilter) -> String {
 }
 
 ///|
+#derive(Eq, ToJson)
 pub(all) enum OrgMemberRole {
   All
   Admin
   Member
-} derive(Eq, ToJson)
+}
 
 ///|
 pub fn OrgMemberRole::as_query(self : OrgMemberRole) -> String {
